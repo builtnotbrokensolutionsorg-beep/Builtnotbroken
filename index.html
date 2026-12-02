@@ -542,24 +542,26 @@ async function getAIQuote(){
   const name=document.getElementById('quote-name').value.trim();
   const contact=document.getElementById('quote-contact').value.trim();
   if(!desc){showToast('Please describe the issue first.',false);return;}
+  if(!contact){showToast('Please add your phone or email so we can reach you.',false);return;}
   const trades=[...selectedTrades].map(id=>TRADES.find(t=>t.id===id).name);
   const btn=document.getElementById('quote-submit-btn');const loading=document.getElementById('ai-loading');const resultEl=document.getElementById('ai-result');
   btn.disabled=true;loading.classList.add('show');resultEl.classList.remove('show');
   const photos=photoStore['quote-photos']||[];const contentBlocks=[];
   for(const p of photos){const base64Data=p.data.split(',').pop();contentBlocks.push({type:'image',source:{type:'base64',media_type:p.type||'image/jpeg',data:base64Data}});}
   contentBlocks.push({type:'text',text:`You are the AI quote assistant for Built Not Broken Solutions, a Calgary subtrade repair company built by ET's Quality Stucco Stone Repair. Give the customer a friendly, realistic ballpark estimate range in CAD for the described repair, a short explanation of likely scope, and note that a final price requires an in-person estimate. Trades involved: ${trades.length?trades.join(', '):'not specified'}. Customer description: ${desc}. Keep the response under 150 words, plain text, no markdown headers.`});
+  // Always email the lead to Evan first, whether or not the AI estimate works.
+  try{await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'quote',name,phone:(contact.includes('@')?'':contact),email:(contact.includes('@')?contact:''),message:desc,trade:trades.join(', '),photos})});}catch(e){}
   try{
     const response=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:500,messages:[{role:'user',content:contentBlocks}]})});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'Quote request failed');
     const text=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n')||'No estimate returned — please call 403-470-9749.';
     resultEl.textContent=text;resultEl.classList.add('show');
-    fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'quote',name,phone:(contact.includes('@')?'':contact),email:(contact.includes('@')?contact:''),message:desc,trade:trades.join(', '),photos})}).catch(()=>{});
     saveLead({type:'quote',name:name||'(no name)',trade:trades.join(', ')});
     showToast('✅ Quote generated — we\'ve also logged your request.');
   }catch(err){
     resultEl.textContent='We couldn\'t generate an instant estimate right now. Call us directly at 403-470-9749 and we\'ll quote it in person.';
-    resultEl.classList.add('show');showToast('AI quote unavailable — request logged, we\'ll follow up.',false);
+    resultEl.classList.add('show');showToast('Instant estimate unavailable — your request was sent to Evan, we\'ll follow up.',false);
     saveLead({type:'quote (offline)',name:name||'(no name)',trade:trades.join(', ')});
   }
   btn.disabled=false;loading.classList.remove('show');
