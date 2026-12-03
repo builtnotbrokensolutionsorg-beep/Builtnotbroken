@@ -73,7 +73,9 @@ export default async function handler(req) {
     const { title, desc, location, before, after, pin } = await req.json();
 
     // PIN must be set on the server and must match.
-    if (!UPLOAD_PIN || !pin || pin !== UPLOAD_PIN) {
+    if (!UPLOAD_PIN || !pin || String(pin) !== UPLOAD_PIN) {
+      // Slow down PIN guessing.
+      await new Promise((r) => setTimeout(r, 2000));
       return new Response(JSON.stringify({ error: 'Invalid PIN' }), { status: 403 });
     }
 

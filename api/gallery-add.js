@@ -4,7 +4,7 @@
 //
 // Requires these Vercel environment variables:
 //   IMGBB_API_KEY          (already set for the quote/contact forms)
-//   GALLERY_UPLOAD_PIN     (a simple PIN Evan chooses, used to gate uploads)
+//   GALLERY_UPLOAD_PIN     (owner-chosen upload PIN; use 8+ characters)
 //   GITHUB_TOKEN           (fine-grained PAT, Contents: Read and write, scoped to this repo only)
 
 const IMGBB_UPLOAD_URL = 'https://api.imgbb.com/1/upload';
@@ -29,7 +29,9 @@ export default async function handler(req, res) {
   try {
     const { pin, photo, caption, trade } = req.body || {};
 
-    if (!pin || pin !== uploadPin) {
+    if (!pin || String(pin) !== uploadPin) {
+      // Slow down PIN guessing.
+      await new Promise((r) => setTimeout(r, 2000));
       return res.status(401).json({ error: 'Incorrect PIN.' });
     }
     if (!photo || !photo.data) {

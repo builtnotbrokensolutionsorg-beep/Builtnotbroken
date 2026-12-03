@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="Get an instant AI-powered quote for any home repair or renovation in Calgary. Live 2026 Alberta labour rates. Free, no account needed."/>
-<title>Instant Quote — BuiltNotBroken Solutions</title>
+<meta name="description" content="Free ballpark estimate for home repairs and renovations in Calgary from B&amp;B Solutions (Built Not Broken Solutions). Takes 2 minutes. Final price confirmed with a free on-site estimate."/>
+<title>Free Estimate Calculator | B&amp;B Solutions Calgary</title>
+<link rel="canonical" href="https://builtnotbrokensolutions.org/quote.html"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -108,7 +109,7 @@ footer{background:var(--black);color:#fff;padding:40px 24px 28px}
   <div class="nav-inner">
     <a class="logo" href="index.html">
       <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-      BuiltNotBroken
+      B&amp;B Solutions
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
@@ -123,7 +124,7 @@ footer{background:var(--black);color:#fff;padding:40px 24px 28px}
 
 <div class="page-hero">
   <h1>Get an <em>instant quote</em><br/>for your project</h1>
-  <p>Live 2026 Alberta labour rates. Takes 2 minutes. No account, no spam.</p>
+  <p>A planning ballpark in 2 minutes. No account, no spam. We confirm the real price with a free on-site estimate.</p>
 </div>
 
 <div class="quote-wrap">
@@ -140,8 +141,8 @@ footer{background:var(--black);color:#fff;padding:40px 24px 28px}
       <h2>Tell us about yourself</h2>
       <p class="qsub">So we can send your quote and connect you with the right contractors.</p>
       <div class="form-grid">
-        <label>First name <input type="text" id="q-fname" placeholder="Evan"/></label>
-        <label>Last name <input type="text" id="q-lname" placeholder="Thompson"/></label>
+        <label>First name <input type="text" id="q-fname" placeholder="Jordan"/></label>
+        <label>Last name <input type="text" id="q-lname" placeholder="Smith"/></label>
         <label class="form-full">Email address <input type="email" id="q-email" placeholder="you@email.com"/></label>
         <label class="form-full">Phone number <input type="tel" id="q-phone" placeholder="403-000-0000"/></label>
       </div>
@@ -154,7 +155,7 @@ footer{background:var(--black);color:#fff;padding:40px 24px 28px}
     <!-- PANEL 2: Project -->
     <div class="qpanel" id="panel2">
       <h2>About your project</h2>
-      <p class="qsub">Give us the basics so we can generate accurate Calgary-rate numbers.</p>
+      <p class="qsub">Give us the basics so we can give you a realistic Calgary ballpark.</p>
       <div class="form-grid">
         <label class="form-full">Project type
           <select id="q-type">
@@ -233,7 +234,7 @@ footer{background:var(--black);color:#fff;padding:40px 24px 28px}
     <div class="result-panel" id="results">
       <div class="result-header">
         <h2>Your Instant Estimate</h2>
-        <div class="result-badge">✓ 2026 AB Live Rates</div>
+        <div class="result-badge">✓ Ballpark only</div>
       </div>
       <div class="result-grid" id="result-rows"></div>
       <div class="result-total">
@@ -241,10 +242,10 @@ footer{background:var(--black);color:#fff;padding:40px 24px 28px}
         <div style="font-size:12px;color:#6b7280;text-align:right">Labour only<br/>Materials quoted separately</div>
       </div>
       <div class="result-note">
-        ⚠️ This estimate uses live 2026 Alberta labour rates and is typically within 10–15% of final invoice. It's a planning number — final pricing is confirmed after a site visit. Materials, permits, and GST are not included.
+        ⚠️ This is a planning ballpark, not a quote. Final pricing is confirmed after a free site visit. Materials, permits, and GST are not included.
       </div>
       <div class="result-actions">
-        <a class="btn-orange-lg" href="index.html#post-job">Post my job — get real quotes</a>
+        <a class="btn-orange-lg" href="https://calendly.com/builtnotbrokensolutions-org" target="_blank" rel="noopener">Book a free on-site estimate</a>
         <button class="btn-black" onclick="resetQuote()">Start over</button>
       </div>
     </div>
@@ -255,12 +256,12 @@ footer{background:var(--black);color:#fff;padding:40px 24px 28px}
   <div class="footer-inner">
     <a class="footer-logo" href="index.html">
       <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-      BuiltNotBroken
+      B&amp;B Solutions
     </a>
     <div class="footer-bottom">
-      <p>© 2026 BuiltNotBroken Solutions · Calgary, AB</p>
+      <p>© 2026 Built Not Broken Solutions · Calgary, AB</p>
       <div>
-        <a href="mailto:evan@builtnotbrokensolutions.org">evan@builtnotbrokensolutions.org</a>
+        <a href="index.html#quote">Free estimate</a> <a href="privacy.html">Privacy</a>
         <a href="tel:4034709749">403-470-9749</a>
       </div>
     </div>
@@ -393,7 +394,7 @@ function buildResults(selected) {
       <div class="result-row">
         <div class="result-trade">${el.innerHTML} ${trade}</div>
         <div class="result-range">$${jobLow.toLocaleString()}–$${jobHigh.toLocaleString()}</div>
-        <div class="result-rate">$${low}–$${high}/hr · ~${hours}hrs</div>
+        <div class="result-rate">Ballpark range · confirmed on site</div>
       </div>`;
   });
 
@@ -408,9 +409,27 @@ function buildResults(selected) {
     ? 'All-inclusive<br/>Labour, materials &amp; scaffolding'
     : (stuccoPicked ? 'Stucco all-inclusive<br/>Other trades labour only' : 'Labour only<br/>Materials quoted separately');
   document.querySelector('.result-note').innerHTML = stuccoPicked
-    ? '⚠️ Stucco pricing is all-inclusive: labour, materials, flashings, scaffolding and equipment, based on the wall square footage you entered. ' + (onlyStucco ? '' : 'Other trades use live 2026 Alberta labour rates (labour only). ') + 'Final pricing is confirmed after a site visit. Permits and GST are not included.'
-    : '⚠️ This estimate uses live 2026 Alberta labour rates and is typically within 10–15% of final invoice. It\'s a planning number — final pricing is confirmed after a site visit. Materials, permits, and GST are not included.';
+    ? '⚠️ Stucco pricing is all-inclusive: labour, materials, flashings, scaffolding and equipment, based on the wall square footage you entered. ' + (onlyStucco ? '' : 'Other trades are a labour-only ballpark. ') + 'Final pricing is confirmed after a site visit. Permits and GST are not included.'
+    : '⚠️ This is a planning ballpark, not a quote. Final pricing is confirmed after a free site visit. Materials, permits, and GST are not included.';
   document.getElementById('results').classList.add('active');
+  sendQuoteLead(selected, document.getElementById('result-total-amt').textContent);
+}
+
+async function sendQuoteLead(selected, totalText) {
+  const v = id => (document.getElementById(id) || {}).value || '';
+  const name = (v('q-fname') + ' ' + v('q-lname')).trim();
+  const trades = [...selected].map(el => el.dataset.trade).join(', ');
+  const message = ['Quote wizard request', 'Project type: ' + v('q-type'), 'Area: ' + v('q-area'),
+    'Wall sq ft: ' + v('q-sqft'), 'Details: ' + v('q-desc'), 'Ballpark shown to customer: ' + totalText].join('\n');
+  try {
+    const r = await fetch('/api/contact', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({type:'quote wizard', name: name || '(no name)', email: v('q-email'), phone: v('q-phone'), trade: trades, message})});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) throw new Error();
+  } catch (e) {
+    const n = document.querySelector('.result-note');
+    if (n) n.innerHTML += '<br><b>We could not send your details automatically — please call or text 403-470-9749.</b>';
+  }
 }
 
 function resetQuote() {

@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="Get pre-qualified Calgary homeowner leads sent directly to you. No monthly fees. Pay only when you get a lead. BuiltNotBroken contractor partner program."/>
-<title>Contractor Partner Program — BuiltNotBroken Solutions</title>
+<meta name="description" content="Get pre-qualified Calgary homeowner leads sent directly to you. No monthly fees. Pay only when you get a lead. B&amp;B Solutions (Built Not Broken Solutions) contractor partner program."/>
+<title>Contractor Partner Program | B&amp;B Solutions (Built Not Broken Solutions)</title>
+<link rel="canonical" href="https://builtnotbrokensolutions.org/contractors.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="B&amp;B Solutions — Built Not Broken Solutions">
+<meta property="og:title" content="Contractor Partner Program | B&amp;B Solutions (Built Not Broken Solutions)">
+<meta property="og:description" content="Get pre-qualified Calgary homeowner leads sent directly to you. No monthly fees. Pay only when you get a lead. B&amp;B Solutions (Built Not Broken Solutions) contractor partner program.">
+<meta property="og:url" content="https://builtnotbrokensolutions.org/contractors.html">
+<meta property="og:image" content="https://builtnotbrokensolutions.org/images/newbuild-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -135,7 +143,7 @@ footer a{color:var(--orange);text-decoration:none;font-size:13px}
       <div class="logo-mark">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
       </div>
-      BuiltNotBroken
+      B&amp;B Solutions
     </a>
     <div class="nav-right">
       <a class="nav-back" href="index.html">← For homeowners</a>
@@ -270,12 +278,13 @@ footer a{color:var(--orange);text-decoration:none;font-size:13px}
         </div>
       </div>
       <button class="btn-orange" onclick="submitReg()">Register — first 3 leads free</button>
-      <p class="reg-note">No monthly fees. No credit card needed to register. Evan will review and be in touch within 24 hours.</p>
+      <p class="reg-note">No monthly fees. No credit card needed to register. We review every registration and get back to you within 24 hours.</p>
     </div>
   </div>
 </section>
 
 <!-- TESTIMONIALS -->
+<!-- Testimonials hidden 2026-12-02: names/quotes could not be verified as real partner reviews. Restore only with real, permissioned testimonials.
 <section>
   <div class="section-inner reveal">
     <p class="section-label">From partners</p>
@@ -308,6 +317,7 @@ footer a{color:var(--orange);text-decoration:none;font-size:13px}
     </div>
   </div>
 </section>
+-->
 
 <!-- FOOTER -->
 <footer>
@@ -315,11 +325,11 @@ footer a{color:var(--orange);text-decoration:none;font-size:13px}
     <div class="logo-mark">
       <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
     </div>
-    BuiltNotBroken
+    B&amp;B Solutions
   </a>
   <p>Calgary's fair contractor platform — built by trades, for trades.</p>
-  <p>© 2026 BuiltNotBroken Solutions · Calgary, AB</p>
-  <a href="mailto:builtnotbrokensolutions.org@gmail.com">builtnotbrokensolutions.org@gmail.com</a>
+  <p>© 2026 Built Not Broken Solutions · Calgary, AB</p>
+  <a href="privacy.html">Privacy</a>
   · <a href="tel:4034709749">403-470-9749</a>
 </footer>
 
@@ -330,7 +340,7 @@ function selectPlan(el, plan) {
   el.classList.add('active');
   selectedPlan = plan;
 }
-function submitReg() {
+async function submitReg() {
   const name = document.getElementById('r-name').value.trim();
   const company = document.getElementById('r-company').value.trim();
   const phone = document.getElementById('r-phone').value.trim();
@@ -340,7 +350,15 @@ function submitReg() {
     alert('Please fill in all fields to register.');
     return;
   }
-  alert(`Thanks ${name}! Your registration for ${company} has been received. Evan will review and be in touch within 24 hours. Your first 3 leads are on us.`);
+  try {
+    const r = await fetch('/api/contact', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({type:'contractor registration', name, company, phone, email, trade, message:'Preferred plan: ' + selectedPlan})});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) throw new Error(d.error || 'send failed');
+    alert(`Thanks ${name}! Your registration for ${company} has been received. We review every registration and get back to you within 24 hours.`);
+  } catch (e) {
+    alert('Sorry, your registration could not be sent right now. Please call or text 403-470-9749 and we will sign you up.');
+  }
 }
 
 const observer = new IntersectionObserver(entries => {

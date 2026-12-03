@@ -3,4 +3,16 @@ Allow: /
 Disallow: /invoice.html
 Disallow: /api/
 
-Sitemap: https://www.builtnotbrokensolutions.org/sitemap.xml
+# AI search and answer engines are welcome to read public pages
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://builtnotbrokensolutions.org/sitemap.xml

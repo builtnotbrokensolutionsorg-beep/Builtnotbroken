@@ -4,3 +4,54 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Keep server source code and repo files from being served as public pages.
+[[redirects]]
+  from = "/api/contact.js"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/api/quote.js"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/api/gallery-add.js"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/api/portfolio-add.js"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/contact.js"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/SECURITY.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000"
