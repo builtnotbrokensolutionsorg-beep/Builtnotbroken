@@ -1,7 +1,7 @@
 // /api/contact.js
 // Handles contact form submissions, quote-lead notifications, and contractor
 // registrations. Uploads any attached photos to ImgBB (full quality, hosted
-// link), then emails Evan via Resend with all the details.
+// link), then emails the owner via Resend with all the details.
 //
 // Requires these Vercel environment variables:
 //   IMGBB_API_KEY   - from https://imgbb.com/account/api
